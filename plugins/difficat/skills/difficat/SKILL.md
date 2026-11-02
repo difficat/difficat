@@ -28,7 +28,7 @@ Shell alternative, same service, no install: `npx difficat compare <source> <tar
 
 - Three running jobs per caller; a job names at most 20 hosts; a job compares at most the pages discovery finds or `maxPages`, whichever is smaller.
 - A page is compared down to 10,000 px; a longer page is cut there, not refused.
-- Documentation hosts (example.com and friends) and difficat.com itself are refused as replayed examples. The demo pair that runs free is `https://old.difficat.com` against `https://new.difficat.com`.
+- Documentation hosts (example.com and friends) and difficat.com itself are refused as replayed examples. The first call can be on your user's own site; the demo pair `https://old.difficat.com` against `https://new.difficat.com` is optional, for seeing a result.
 
 ## Trust and feedback
 
