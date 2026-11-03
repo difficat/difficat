@@ -11,7 +11,7 @@ The `difficat` MCP server compares every page of a source site with its counterp
 
 1. Confirm the two origins with the human before running anything: which site is the reference (source) and which is under test (target), or which page pairs. Never compare a site against itself.
 2. Start the job with `start_comparison`: `sourceUrl`, `targetUrl` and `maxPages` (50 is a sensible default), or `urls` as `[{ "source", "target" }]` for chosen pages. Put `maxPriceUsd` on every job: 2 unless the human names a higher amount. When the page count is unknown, send the same body with `dryRun: true` first; it quotes the pages and the price and starts nothing.
-3. No key configured: the daily allowance applies, the result carries `sample: true`, nothing is charged. A key configured: every job is debited from its balance with no challenge, which is why `maxPriceUsd` goes on every job.
+3. No key configured: the one-time allowance of the address applies, the result carries `sample: true`, nothing is charged. A key configured: every job is debited from its balance with no challenge, which is why `maxPriceUsd` goes on every job.
 4. Wait with `wait_for_comparison` (`timeoutSeconds` 120; call it again while the status is `running`). The terminal status carries `summary` with `passed`, `failed` and `issuesBySeverity`: that is the verdict.
 5. Read `get_report` with `failedOnly: true` and `view: "digest"`: one small object per failed page with its failed checks, issues, diff percentage and largest visual regions. Fetch a screenshot only for a region worth looking at (`get_screenshot` with `region`).
 6. Report the verdict, the failed pages worst first with their failed checks and top issue, the job id and the `links.report` URL. Jobs are free to read back.
@@ -20,7 +20,7 @@ Shell alternative, same service, no install: `npx difficat compare <source> <tar
 
 ## At the wall
 
-- A payment challenge (error -32042, or a refusal whose body carries `nextSteps`): tell the human the quoted pages and price and give them the `nextSteps` links as they are (prepaid checkout, Pro account, wallet). Then stop. Never pay, never call `request_prepaid_key`, never mint or fund a key: funding is the human's choice. Do not retry the same request unchanged.
+- A payment challenge (error -32042, or a refusal whose body carries `nextSteps`): tell the human the quoted pages and price and give them the `nextSteps` links as they are (the account page for a top-up, Pro account, wallet). Then stop. Never pay and never try to obtain a key: a human signs in, tops up and copies the key. Do not retry the same request unchanged.
 - The configured key is refused as unknown: ask the human to fix or clear the plugin's `key` setting (`/plugin`, DiffiCat, configure). Do not fall back to minting a key.
 - A keyed job refused by `maxPriceUsd`: say so with the quoted price; the human decides whether to raise the cap.
 

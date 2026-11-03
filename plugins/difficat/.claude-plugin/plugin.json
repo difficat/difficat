@@ -1,6 +1,6 @@
 {
   "name": "difficat",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Compares a website against its migrated, redesigned or staging copy on page existence, content and visual regression through DiffiCat's MCP server, with a skill that knows when to run a comparison and how to behave at the payment wall.",
   "author": {
     "name": "DiffiCat",
@@ -15,7 +15,7 @@
     "key": {
       "type": "string",
       "title": "DiffiCat prepaid or Pro key",
-      "description": "Optional. A dck_… key from https://app.difficat.com/prepaid or a Pro account. Every job is debited from it; leave it empty to use the daily allowance.",
+      "description": "Optional. A dck_… key from https://app.difficat.com/account, where a signed-in human tops up and copies it, or a Pro account's key. Every job is debited from it; leave it empty to use the one-time allowance.",
       "sensitive": true
     }
   }

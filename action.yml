@@ -35,7 +35,7 @@ inputs:
     required: false
     default: ''
   key:
-    description: A DiffiCat prepaid or Pro key, from a secret. Every keyed run is billed. Without it the daily allowance of the runner's address applies, which GitHub-hosted runners share with every GitHub user.
+    description: A DiffiCat prepaid or Pro key, from a secret. Every keyed run is billed. Without it the one-time allowance of the runner's address applies, which GitHub-hosted runners share with every GitHub user.
     required: false
     default: ''
   fail-on:
@@ -53,7 +53,7 @@ inputs:
   version:
     description: The difficat CLI version to run. Defaults to the exact version this action was released with; set it to hold or roll back.
     required: false
-    default: '3.145.0' # cli-version-pin
+    default: '3.149.0' # cli-version-pin
 
 outputs:
   exit-code:

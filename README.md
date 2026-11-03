@@ -51,7 +51,7 @@ npx difficat screenshot https://new.difficat.com --width 375 --out home.png
 
 ### Keys and the allowance
 
-Without a key the daily allowance of the calling address applies (40 comparison pages a day, see [difficat.com/agents](https://difficat.com/agents)). When it is used up the command prints the price and the ways to pay, and exits 2. It never pays a wallet challenge itself.
+Without a key the one-time allowance of the calling address applies (40 comparison pages once per address, see [difficat.com/agents](https://difficat.com/agents)). When it is used up the command prints the price and the ways to pay, and exits 2. It never pays a wallet challenge itself.
 
 A prepaid or Pro key removes the limit:
 
@@ -60,7 +60,7 @@ export DIFFICAT_KEY=dck_...
 npx difficat compare https://old.difficat.com https://new.difficat.com
 ```
 
-**A key bills every run.** Keys come from the [prepaid page](https://app.difficat.com/prepaid) or a Pro account. Prefer the environment variable over `--key`, which lands in shell history.
+**A key bills every run.** Keys come from the [account page](https://app.difficat.com/account), where a signed-in human tops up and copies the key, or from a Pro account. Prefer the environment variable over `--key`, which lands in shell history.
 
 ### What the command never prints
 
@@ -113,7 +113,7 @@ How it behaves:
 
 ## MCP setup
 
-DiffiCat's MCP server is a stateless Streamable HTTP endpoint at `https://app.difficat.com/mcp`. By default it serves six tools: `check_page` (one live page against a baseline), `diff_deploy` (a preview against production), `wait_for_comparison`, `get_report`, `capture_screenshot` and `get_balance`; `https://app.difficat.com/mcp?surface=full` serves all seventeen. The same allowance and keys apply; a key is sent once as a header on the client, never as a tool argument.
+DiffiCat's MCP server is a stateless Streamable HTTP endpoint at `https://app.difficat.com/mcp`. By default it serves six tools: `check_page` (one live page against a baseline), `diff_deploy` (a preview against production), `wait_for_comparison`, `get_report`, `capture_screenshot` and `get_balance`; `https://app.difficat.com/mcp?surface=full` serves all sixteen. The same allowance and keys apply; a key is sent once as a header on the client, never as a tool argument.
 
 | Client | Configuration |
 |---|---|
