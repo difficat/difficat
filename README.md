@@ -51,7 +51,7 @@ npx difficat screenshot https://new.difficat.com --width 375 --out home.png
 
 ### Keys and the allowance
 
-Without a key the one-time allowance of the calling address applies (40 comparison pages once per address, see [difficat.com/agents](https://difficat.com/agents)). When it is used up the command prints the price and the ways to pay, and exits 2. It never pays a wallet challenge itself.
+Without a key the daily allowance of the calling address applies (100 comparison pages, 10 discoveries and 10 screenshots free per address per day, see [difficat.com/agents](https://difficat.com/agents)). When it is used up the command prints the price and the ways to pay, and exits 2. It never pays a wallet challenge itself.
 
 A prepaid or Pro key removes the limit:
 
