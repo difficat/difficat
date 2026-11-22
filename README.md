@@ -28,6 +28,7 @@ Job: web-c027fd3e-defb-46a7-96d5-e393fc1fe230
 | Flag | Meaning |
 |---|---|
 | `--pairs <file>` | a JSON array of `{ "source", "target" }` page pairs instead of two sites |
+| `--snapshot <id>` | compare one live site against a snapshot saved in the web app; needs the key of the account that holds the snapshot |
 | `--max-pages <n>` | ceiling on the pages compared (default 50 for a site pair; a pairs file is never capped) |
 | `--min-pages <n>` | fewer compared pages is an error (default 1) |
 | `--max-price <usd>` | refuse a job priced above this amount before anything is charged |
@@ -60,7 +61,7 @@ export DIFFICAT_KEY=dck_...
 npx difficat compare https://old.difficat.com https://new.difficat.com
 ```
 
-**A key bills every run.** Keys come from the [account page](https://app.difficat.com/account), where a signed-in human tops up and copies the key, or from a Pro account. Prefer the environment variable over `--key`, which lands in shell history.
+**A prepaid key is debited for each run; a Pro account's key draws on its monthly allowance of captured pages.** Keys come from the [account page](https://app.difficat.com/account), where a signed-in human tops up and copies the key, or from a Pro account. Prefer the environment variable over `--key`, which lands in shell history.
 
 ### What the command never prints
 
@@ -91,6 +92,7 @@ The step fails when a page fails. The job summary shows the verdict and the fail
 |---|---|---|
 | `source` | | Site A, the reference site |
 | `target` | | Site B, the site under test |
+| `snapshot` | | id (`snap-…`) of a saved snapshot, compared with `target` instead of `source` |
 | `pairs` | | path to a JSON pairs file, instead of `source` and `target` |
 | `max-pages` | | passed to the CLI only when set |
 | `min-pages` | `1` | fewer compared pages exits 3 |
@@ -102,6 +104,8 @@ The step fails when a page fails. The job summary shows the verdict and the fail
 | `version` | the pinned release | the exact `difficat` version to run |
 
 Outputs: `exit-code` (0, 1, 2 or 3) and `job-id`.
+
+On a schedule, against a snapshot of the site as it should be: set `snapshot` to the `snap-…` part of the snapshot's address in the web app and `target` to the live site. A snapshot compare needs the key of the account that holds the snapshot; any other key gets the same not-found answer as a wrong id. `pairs`, `max-pages` and `width` do not apply. A complete workflow is in [`examples/scheduled-check.yml`](examples/scheduled-check.yml).
 
 How it behaves:
 

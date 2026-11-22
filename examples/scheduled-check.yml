@@ -1,0 +1,27 @@
+# Compares the live site against a snapshot saved in the DiffiCat web app,
+# every morning and on demand, and fails the run when a page is missing,
+# changed or looks different. The snapshot id is the snap-... part of the
+# snapshot's address in the web app; switch the snapshot's Keep on so it is
+# never archived. The key must be the key of the account that holds it.
+
+name: Scheduled check
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Compare the live site against the snapshot
+        uses: difficat/difficat@v1
+        with:
+          snapshot: snap-00000000-0000-0000-0000-000000000000
+          target: https://www.example.com
+          max-price: 2
+          key: ${{ secrets.DIFFICAT_KEY }}

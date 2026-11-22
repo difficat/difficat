@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:5c3f807a-575a-49dc-ab93-907544d69b14",
+  "serialNumber": "urn:uuid:9677acdc-3456-4aeb-9a95-a5f045e84855",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-12T15:16:18.730Z",
+    "timestamp": "2026-11-22T11:27:30.678Z",
     "lifecycles": [
       {
         "phase": "pre-build"
@@ -15,17 +15,17 @@
       {
         "vendor": "npm",
         "name": "cli",
-        "version": "11.19.1"
+        "version": "11.8.0"
       }
     ],
     "component": {
-      "bom-ref": "difficat@3.156.0",
+      "bom-ref": "difficat@3.162.0",
       "type": "library",
       "name": "difficat",
-      "version": "3.156.0",
+      "version": "3.162.0",
       "scope": "required",
       "description": "Compare two websites from a shell or a pipeline: page existence, content and visual regression through the DiffiCat API.",
-      "purl": "pkg:npm/difficat@3.156.0",
+      "purl": "pkg:npm/difficat@3.162.0",
       "properties": [],
       "externalReferences": [
         {
@@ -49,7 +49,7 @@
   "components": [],
   "dependencies": [
     {
-      "ref": "difficat@3.156.0",
+      "ref": "difficat@3.162.0",
       "dependsOn": []
     }
   ]

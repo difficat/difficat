@@ -11,11 +11,15 @@ branding:
 
 inputs:
   source:
-    description: Site A, the reference site (full URL). Required unless pairs is given.
+    description: Site A, the reference site (full URL). Required unless pairs or snapshot is given.
     required: false
     default: ''
   target:
     description: Site B, the site under test, for example a preview deployment (full URL). Required unless pairs is given. Private and loopback hosts are refused by the service, so the URL must be public.
+    required: false
+    default: ''
+  snapshot:
+    description: The id (snap-...) of a snapshot saved in the web app, compared with target instead of a source site. Needs the key of the account that holds the snapshot; pairs, max-pages and width do not apply.
     required: false
     default: ''
   pairs:
@@ -53,7 +57,7 @@ inputs:
   version:
     description: The difficat CLI version to run. Defaults to the exact version this action was released with; set it to hold or roll back.
     required: false
-    default: '3.156.0' # cli-version-pin
+    default: '3.162.0' # cli-version-pin
 
 outputs:
   exit-code:
@@ -91,6 +95,7 @@ runs:
         DIFFICAT_KEY: ${{ inputs.key }}
         SOURCE: ${{ inputs.source }}
         TARGET: ${{ inputs.target }}
+        SNAPSHOT: ${{ inputs.snapshot }}
         PAIRS: ${{ inputs.pairs }}
         MAX_PAGES: ${{ inputs.max-pages }}
         MIN_PAGES: ${{ inputs.min-pages }}
@@ -114,7 +119,13 @@ runs:
         if [ -n "$MAX_PRICE" ]; then args+=(--max-price "$MAX_PRICE"); fi
         if [ -n "$WIDTH" ]; then args+=(--width "$WIDTH"); fi
         if [ -n "$THRESHOLD" ]; then args+=(--threshold "$THRESHOLD"); fi
-        if [ -n "$PAIRS" ]; then
+        if [ -n "$SNAPSHOT" ]; then
+          args+=(--snapshot "$SNAPSHOT")
+          if [ -n "$PAIRS" ]; then args+=(--pairs "$PAIRS"); fi
+          args+=(--)
+          if [ -n "$SOURCE" ]; then args+=("$SOURCE"); fi
+          if [ -n "$TARGET" ]; then args+=("$TARGET"); fi
+        elif [ -n "$PAIRS" ]; then
           args+=(--pairs "$PAIRS")
         else
           args+=(-- "$SOURCE" "$TARGET")
