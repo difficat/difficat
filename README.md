@@ -117,14 +117,14 @@ How it behaves:
 
 ## MCP setup
 
-DiffiCat's MCP server is a stateless Streamable HTTP endpoint at `https://app.difficat.com/mcp`. By default it serves six tools: `check_page` (one live page against a baseline), `diff_deploy` (a preview against production), `wait_for_comparison`, `get_report`, `capture_screenshot` and `get_balance`; `https://app.difficat.com/mcp?surface=full` serves all sixteen. The same allowance and keys apply; a key is sent once as a header on the client, never as a tool argument.
+DiffiCat's MCP server is a stateless Streamable HTTP endpoint at `https://app.difficat.com/mcp?via=readme`. By default it serves six tools: `check_page` (one live page against a baseline), `diff_deploy` (a preview against production), `wait_for_comparison`, `get_report`, `capture_screenshot` and `get_balance`; `https://app.difficat.com/mcp?surface=full&via=readme` serves all sixteen. The same allowance and keys apply; a key is sent once as a header on the client, never as a tool argument.
 
 | Client | Configuration |
 |---|---|
 | Claude Code | [`examples/mcp-claude-code.sh`](examples/mcp-claude-code.sh) |
 | Cursor | [`examples/mcp-cursor.json`](examples/mcp-cursor.json) as `.cursor/mcp.json` |
 | VS Code | [`examples/mcp-vscode.json`](examples/mcp-vscode.json) as `.vscode/mcp.json` |
-| Claude Desktop | [`examples/mcp-claude-desktop.json`](examples/mcp-claude-desktop.json) in `claude_desktop_config.json`, or add `https://app.difficat.com/mcp` as a custom connector under Settings |
+| Claude Desktop | [`examples/mcp-claude-desktop.json`](examples/mcp-claude-desktop.json) in `claude_desktop_config.json`, or add `https://app.difficat.com/mcp?via=readme` as a custom connector under Settings |
 
 The tools, prices and a first call are documented at [difficat.com/agents](https://difficat.com/agents); the machine-readable version is [llms.txt](https://difficat.com/llms.txt).
 

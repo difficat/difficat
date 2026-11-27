@@ -30,10 +30,10 @@ The optional `key` setting takes a DiffiCat prepaid key (`dck_…`, which a sign
 The server alone, no skill:
 
 ```
-claude mcp add --transport http difficat https://app.difficat.com/mcp
+claude mcp add --transport http difficat https://app.difficat.com/mcp?via=plugin-readme
 ```
 
-With a key: `claude mcp add --transport http --header "Authorization: Bearer dck_…" difficat https://app.difficat.com/mcp`.
+With a key: `claude mcp add --transport http --header "Authorization: Bearer dck_…" difficat https://app.difficat.com/mcp?via=plugin-readme`.
 
 ## Links
 

@@ -2,7 +2,7 @@
   "mcpServers": {
     "difficat": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://app.difficat.com/mcp"]
+      "args": ["-y", "mcp-remote", "https://app.difficat.com/mcp?via=readme"]
     }
   }
 }

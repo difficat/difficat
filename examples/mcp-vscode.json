@@ -2,7 +2,7 @@
   "servers": {
     "difficat": {
       "type": "http",
-      "url": "https://app.difficat.com/mcp"
+      "url": "https://app.difficat.com/mcp?via=readme"
     }
   }
 }
